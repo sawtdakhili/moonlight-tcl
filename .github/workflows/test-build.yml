@@ -1,0 +1,28 @@
+name: test-build
+on:
+  push:
+    branches: [test-build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;27.3.13750724" > /dev/null
+      - name: Build the debug app
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moonlight-tcl-test
+          path: app/build/outputs/apk/debug/*.apk
+      - name: Unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
