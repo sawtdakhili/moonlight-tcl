@@ -486,6 +486,12 @@ public final class MenuUsbGamepads implements Application.ActivityLifecycleCallb
         // A menu or dialog is a window of its own on top of the activity: the key goes to whichever window has the
         // focus, so that the pad works there too and not the screen underneath
         View window = focusedWindow(target);
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && window != target.getWindow().getDecorView()) {
+            // With predictive Back on, a dialog ignores a Back key that the system did not handle itself;
+            // Escape still closes it
+            event = new KeyEvent(event.getDownTime(), event.getEventTime(), event.getAction(), KeyEvent.KEYCODE_ESCAPE,
+                    event.getRepeatCount(), 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, event.getSource());
+        }
         boolean handled = window.dispatchKeyEvent(event);
         if (handled || event.getAction() != KeyEvent.ACTION_DOWN) {
             return;
