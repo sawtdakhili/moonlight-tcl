@@ -15,6 +15,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # One debug key for all test builds, so that a new one installs over the last
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore
       - name: SDK and NDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;27.3.13750724" > /dev/null

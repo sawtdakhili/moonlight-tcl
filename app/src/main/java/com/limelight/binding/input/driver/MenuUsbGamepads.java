@@ -487,6 +487,10 @@ public final class MenuUsbGamepads implements Application.ActivityLifecycleCallb
         // focus, so that the pad works there too and not the screen underneath
         View window = focusedWindow(target);
         boolean handled = window.dispatchKeyEvent(event);
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            LimeLog.info("padkey " + event.getKeyCode() + " handled=" + handled + " touch=" + window.isInTouchMode()
+                    + " window=" + window + " focus=" + window.findFocus());
+        }
         if (handled || event.getAction() != KeyEvent.ACTION_DOWN) {
             return;
         }
