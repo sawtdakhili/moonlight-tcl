@@ -503,15 +503,11 @@ public final class MenuUsbGamepads implements Application.ActivityLifecycleCallb
             default: return;
         }
         View focused = window.findFocus();
-        if (focused == null) {
-            // A freshly opened dialog has nothing focused; the system gives focus on the first key of a real
-            // input device, which these keys bypass
-            window.restoreDefaultFocus();
-            return;
-        }
-        View next = focused.focusSearch(direction);
-        if (next != null) {
-            next.requestFocus(direction);
+        if (focused != null) {
+            View next = focused.focusSearch(direction);
+            if (next != null) {
+                next.requestFocus(direction);
+            }
         }
     }
 
